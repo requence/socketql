@@ -38,9 +38,13 @@ export function waitForResultWithMutation<
   let settled = false
 
   function settle() {
-    if (settled) return
+    if (settled) {
+      return
+    }
     settled = true
-    if (timeoutId) clearTimeout(timeoutId)
+    if (timeoutId) {
+      clearTimeout(timeoutId)
+    }
     unsubscribeFn()
     resolvePromise()
   }
@@ -52,7 +56,9 @@ export function waitForResultWithMutation<
       if (mutationResult !== null) {
         // mutationResult is available — evaluate in real-time
         const name = getDocumentIdentifier(result.operation.query)
-        if (predicate(mutationResult, result, name)) settle()
+        if (predicate(mutationResult, result, name)) {
+          settle()
+        }
       } else {
         // mutationResult not yet known — buffer for later evaluation
         buffered.push(result)
@@ -85,7 +91,6 @@ export function waitForResult(
   document: string | DocumentNode | (string | DocumentNode)[],
   timeout?: number,
 ) {
-
   const documents = Array.isArray(document) ? document : [document]
 
   const names = new Set(
